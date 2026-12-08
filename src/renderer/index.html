@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quran Widget</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="widget-shell" id="widget-shell" aria-label="Quran Widget">
+      <div class="widget-inner">
+        <!-- Top drag bar & quiet controls -->
+        <header class="widget-header">
+          <div class="header-left">
+            <button
+              type="button"
+              id="surah-trigger"
+              class="surah-pill"
+              title="Browse Surahs and Ayahs (S)"
+              aria-expanded="false"
+              aria-controls="drawer"
+            >
+              <svg class="rosette-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                <rect
+                  x="5"
+                  y="5"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="5"
+                  y="5"
+                  width="14"
+                  height="14"
+                  transform="rotate(45 12 12)"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <circle cx="12" cy="12" r="2" fill="currentColor" />
+              </svg>
+              <span id="ayah-ref" class="surah-label">Loading…</span>
+            </button>
+
+            <button
+              type="button"
+              id="daily-btn"
+              class="daily-badge"
+              title="Return to today's daily ayah (D)"
+            >
+              Daily
+            </button>
+          </div>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              id="bookmark-btn"
+              class="icon-btn"
+              title="Save ayah to bookmarks (B)"
+              aria-label="Toggle bookmark"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="pin-btn"
+              class="icon-btn"
+              title="Window mode: Stay on Desktop"
+              aria-label="Cycle window pin mode"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 17v5" />
+                <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="theme-btn"
+              class="icon-btn"
+              title="Switch light and dark theme (T)"
+              aria-label="Toggle theme"
+            >
+              <svg id="theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="hide-btn"
+              class="icon-btn icon-btn-close"
+              title="Hide to system tray (Esc)"
+              aria-label="Hide widget to tray"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Verse canvas -->
+        <section class="verse-scroll" id="verse-scroll" aria-live="polite">
+          <p id="ayah-arabic" class="ayah-arabic" lang="ar" dir="rtl">…</p>
+
+          <div id="verse-divider" class="verse-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-diamond"></span>
+            <span class="divider-line"></span>
+          </div>
+
+          <p id="ayah-bangla" class="ayah-bangla" lang="bn"></p>
+        </section>
+
+        <!-- Quiet footer controls -->
+        <footer class="widget-footer">
+          <div class="footer-group">
+            <button
+              type="button"
+              id="prev-btn"
+              class="icon-btn"
+              title="Previous ayah (Left Arrow)"
+              aria-label="Previous ayah"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="next-btn"
+              class="icon-btn"
+              title="Next ayah (Right Arrow)"
+              aria-label="Next ayah"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="random-btn"
+              class="action-btn action-btn-primary"
+              title="Show a random ayah (R)"
+            >
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+              <span>Random</span>
+            </button>
+          </div>
+
+          <div class="footer-group">
+            <button
+              type="button"
+              id="copy-btn"
+              class="action-btn"
+              title="Copy verse to clipboard (C)"
+            >
+              <svg id="copy-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg id="copied-icon" class="hidden" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="copy-label">Copy</span>
+            </button>
+
+            <div class="size-stepper" role="group" aria-label="Text size">
+              <button
+                type="button"
+                id="size-dec-btn"
+                class="stepper-btn"
+                title="Decrease text size"
+                aria-label="Decrease text size"
+              >
+                A−
+              </button>
+              <button
+                type="button"
+                id="size-inc-btn"
+                class="stepper-btn"
+                title="Increase text size"
+                aria-label="Increase text size"
+              >
+                A+
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="drawer-btn"
+              class="icon-btn"
+              title="Surahs & Saved bookmarks (S)"
+              aria-label="Open Surahs and Bookmarks"
+              aria-expanded="false"
+              aria-controls="drawer"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span id="bookmark-dot" class="bookmark-dot hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </footer>
+
+        <!-- Expandable Surah picker & Bookmarks drawer -->
+        <section id="drawer" class="drawer hidden" aria-label="Browse Surahs and Saved Ayahs">
+          <div class="drawer-tabs" role="tablist">
+            <button
+              type="button"
+              id="tab-surahs"
+              class="drawer-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-surahs"
+            >
+              Surahs (114)
+            </button>
+            <button
+              type="button"
+              id="tab-bookmarks"
+              class="drawer-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-bookmarks"
+            >
+              Saved <span id="saved-count">0</span>
+            </button>
+            <button
+              type="button"
+              id="translation-toggle-btn"
+              class="drawer-toggle"
+              title="Show or hide Bangla translation"
+            >
+              Bangla: On
+            </button>
+          </div>
+
+          <div id="panel-surahs" class="drawer-panel" role="tabpanel">
+            <div class="picker-bar">
+              <input
+                type="search"
+                id="surah-search"
+                class="picker-input"
+                placeholder="Search surah name or number…"
+                autocomplete="off"
+              />
+              <form id="ayah-jump-form" class="ayah-jump-form">
+                <label class="sr-only" for="ayah-jump-input">Ayah number</label>
+                <input
+                  type="number"
+                  id="ayah-jump-input"
+                  class="ayah-jump-input"
+                  min="1"
+                  max="7"
+                  value="1"
+                  title="Jump to ayah number in current surah"
+                />
+                <button type="submit" class="jump-btn">Go</button>
+              </form>
+            </div>
+            <ul id="surah-list" class="item-list" role="listbox" aria-label="Surahs"></ul>
+          </div>
+
+          <div id="panel-bookmarks" class="drawer-panel hidden" role="tabpanel">
+            <ul id="bookmark-list" class="item-list" aria-label="Saved ayahs"></ul>
+            <p id="bookmarks-empty" class="empty-note hidden">
+              No saved ayahs yet. Select the bookmark icon above any verse to keep it here.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
