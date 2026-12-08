@@ -1,8 +1,7 @@
 {
   "name": "quran-widget",
-  "version": "2.1.0",
-  "description": "An offline Windows desktop widget displaying daily Quran verses in Indo-Pak Arabic script with Bangla translation.",
-  "main": "src/main/main.js",
+  "version": "3.0.0",
+  "description": "An ultra-lightweight offline Windows desktop widget built with Rust & Tauri v2, displaying daily Quran verses in Indo-Pak Arabic script with Bangla translation.",
   "author": "Subhe Tahsin Jami <stjami123@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/STJAMI/quran-widget",
@@ -13,7 +12,8 @@
   "keywords": [
     "quran",
     "widget",
-    "electron",
+    "rust",
+    "tauri",
     "desktop-widget",
     "windows",
     "arabic",
@@ -21,47 +21,12 @@
     "islamic"
   ],
   "scripts": {
-    "start": "electron .",
-    "test": "node --test tests/*.test.js",
-    "icons": "node scripts/generate-icons.js",
-    "build": "electron-builder --win",
-    "build:dir": "electron-builder --win --dir"
-  },
-  "build": {
-    "appId": "com.stjami.quranwidget",
-    "productName": "Quran Widget",
-    "copyright": "Copyright © 2025-2026 Subhe Tahsin Jami",
-    "directories": {
-      "output": "dist",
-      "buildResources": "assets/icons"
-    },
-    "files": [
-      "src/**/*",
-      "assets/**/*",
-      "package.json"
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "assets/icons/icon.ico",
-      "artifactName": "Quran-Widget-Setup-${version}.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Quran Widget"
-    }
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "icons": "node scripts/generate-icons.js"
   },
   "devDependencies": {
-    "electron": "^36.2.0",
-    "electron-builder": "^26.0.12"
+    "@tauri-apps/cli": "^2"
   }
 }

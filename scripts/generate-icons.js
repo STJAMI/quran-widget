@@ -228,9 +228,23 @@ function encodeICO(pngEntries) {
 
 const icoSizes = [16, 24, 32, 48, 64, 128, 256];
 const icoEntries = icoSizes.map((size) => ({ size, png: renderIcon(size) }));
+const icoBuf = encodeICO(icoEntries);
+const png512 = renderIcon(512);
+const png256 = icoEntries.find((e) => e.size === 256).png;
+const png128 = icoEntries.find((e) => e.size === 128).png;
+const png32 = icoEntries.find((e) => e.size === 32).png;
 
-fs.writeFileSync(path.join(OUT_DIR, "icon.ico"), encodeICO(icoEntries));
-fs.writeFileSync(path.join(OUT_DIR, "icon.png"), renderIcon(512));
-fs.writeFileSync(path.join(OUT_DIR, "tray.png"), renderIcon(32));
+fs.writeFileSync(path.join(OUT_DIR, "icon.ico"), icoBuf);
+fs.writeFileSync(path.join(OUT_DIR, "icon.png"), png512);
+fs.writeFileSync(path.join(OUT_DIR, "tray.png"), png32);
 
-console.log("Generated icons in", OUT_DIR);
+const TAURI_ICONS = path.join(__dirname, "..", "src-tauri", "icons");
+fs.mkdirSync(TAURI_ICONS, { recursive: true });
+fs.writeFileSync(path.join(TAURI_ICONS, "icon.ico"), icoBuf);
+fs.writeFileSync(path.join(TAURI_ICONS, "icon.png"), png512);
+fs.writeFileSync(path.join(TAURI_ICONS, "tray.png"), png32);
+fs.writeFileSync(path.join(TAURI_ICONS, "32x32.png"), png32);
+fs.writeFileSync(path.join(TAURI_ICONS, "128x128.png"), png128);
+fs.writeFileSync(path.join(TAURI_ICONS, "128x128@2x.png"), png256);
+
+console.log("Generated icons in", OUT_DIR, "and", TAURI_ICONS);

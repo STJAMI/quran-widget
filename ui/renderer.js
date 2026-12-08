@@ -4,8 +4,35 @@
  * bookmarks, theme & typography toggles, and keyboard shortcuts.
  */
 (() => {
-  const api = window.quranWidget;
-  if (!api) return;
+  const tauri = window.__TAURI__;
+  if (!tauri || !tauri.core || !tauri.event) return;
+
+  const { invoke } = tauri.core;
+  const { listen } = tauri.event;
+
+  const api = {
+    getBootstrap: () => invoke("get_bootstrap"),
+    navigate: (action) => invoke("navigate", { action }),
+    selectSurahAyah: (surahNumber, ayahNumber) =>
+      invoke("select_surah_ayah", { surahNumber, ayahNumber }),
+    selectIndex: (index) => invoke("select_index", { index }),
+    toggleBookmark: (index) => invoke("toggle_bookmark", { index }),
+    getBookmarks: () => invoke("get_bookmarks"),
+    updateSettings: (patch) => invoke("update_settings", { patch }),
+    copyAyah: (index) => invoke("copy_ayah", { index }),
+    setHeight: (height) => {
+      invoke("set_height", { height }).catch(() => {});
+    },
+    hide: () => {
+      invoke("hide_widget").catch(() => {});
+    },
+    resetPosition: () => {
+      invoke("reset_position").catch(() => {});
+    },
+    onStateChanged: (callback) => {
+      listen("widget:state-changed", (event) => callback(event.payload));
+    },
+  };
 
   const FONT_SIZES = ["sm", "md", "lg"];
   const PIN_MODES = ["desktop", "always-on-top", "normal"];

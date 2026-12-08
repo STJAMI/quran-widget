@@ -2,10 +2,6 @@
 <html lang="en" data-theme="light" data-size="md">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self';"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quran Widget</title>
     <link rel="stylesheet" href="styles.css" />
@@ -14,8 +10,8 @@
     <main class="widget-shell" id="widget-shell" aria-label="Quran Widget">
       <div class="widget-inner">
         <!-- Top drag bar & quiet controls -->
-        <header class="widget-header">
-          <div class="header-left">
+        <header class="widget-header" data-tauri-drag-region>
+          <div class="header-left" data-tauri-drag-region>
             <button
               type="button"
               id="surah-trigger"
@@ -131,7 +127,7 @@
         </section>
 
         <!-- Quiet footer controls -->
-        <footer class="widget-footer">
+        <footer class="widget-footer" data-tauri-drag-region>
           <div class="footer-group">
             <button
               type="button"

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "AlQuran";
-  src: url("../../assets/fonts/alquran-indopak.ttf") format("truetype");
+  src: url("./fonts/alquran-indopak.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -19,7 +19,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-Regular.woff2") format("woff2");
+  src: url("./fonts/shurjo-studio/ShurjoStudio-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-Medium.woff2") format("woff2");
+  src: url("./fonts/shurjo-studio/ShurjoStudio-Medium.woff2") format("woff2");
 }
 
 @font-face {
@@ -35,7 +35,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-SemiBold.woff2") format("woff2");
+  src: url("./fonts/shurjo-studio/ShurjoStudio-SemiBold.woff2") format("woff2");
 }
 
 @font-face {
@@ -43,7 +43,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-Bold.woff2") format("woff2");
+  src: url("./fonts/shurjo-studio/ShurjoStudio-Bold.woff2") format("woff2");
 }
 
 :root,
@@ -180,7 +180,7 @@ body {
   padding: 14px 18px 13px;
 }
 
-/* Header bar — draggable surface */
+/* Header bar — draggable surface (Tauri drag region) */
 .widget-header {
   display: flex;
   align-items: center;
@@ -188,7 +188,7 @@ body {
   gap: 8px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--divider);
-  -webkit-app-region: drag;
+  cursor: move;
 }
 
 .header-left,
@@ -197,11 +197,6 @@ body {
   align-items: center;
   gap: 4px;
   min-width: 0;
-}
-
-.header-left button,
-.header-actions button {
-  -webkit-app-region: no-drag;
 }
 
 .surah-pill {
