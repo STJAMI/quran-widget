@@ -1,6 +1,6 @@
 {
   "name": "quran-widget",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "An offline Windows desktop widget displaying daily Quran verses in Indo-Pak Arabic script with Bangla translation.",
   "main": "src/main/main.js",
   "author": "Subhe Tahsin Jami <stjami123@gmail.com>",

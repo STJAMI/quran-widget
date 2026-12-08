@@ -4,10 +4,46 @@
   font-display: swap;
 }
 
+/* Shurjo Studio v1.2.0 — Dual-Script (Bangla + Latin) */
 @font-face {
-  font-family: "Shurjo";
-  src: url("../../assets/fonts/Shurjo.ttf") format("truetype");
+  font-family: "Shurjo Studio Fallback";
+  src: local("Segoe UI"), local("Inter"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 102%;
+  ascent-override: 92%;
+  descent-override: 41%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Shurjo Studio";
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
+  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Shurjo Studio";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Shurjo Studio";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Shurjo Studio";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/shurjo-studio/ShurjoStudio-Bold.woff2") format("woff2");
 }
 
 :root,
@@ -91,7 +127,8 @@ body {
   background: transparent;
   overflow: hidden;
   color: var(--ink-primary);
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Shurjo Studio", "Shurjo Studio Fallback", "Segoe UI", system-ui, sans-serif;
+  font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   user-select: none;
 }
@@ -338,9 +375,11 @@ body {
 
 .ayah-bangla {
   margin: 0;
-  font-family: "Shurjo", "Segoe UI", sans-serif;
+  font-family: "Shurjo Studio", "Shurjo Studio Fallback", sans-serif;
+  font-weight: 400;
   font-size: var(--bangla-size);
   line-height: var(--bangla-lh);
+  font-kerning: normal;
   color: var(--ink-secondary);
   text-align: center;
   user-select: text;
@@ -627,6 +666,7 @@ body {
   color: var(--gold);
   font-size: 0.74rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .row-title {
@@ -662,7 +702,7 @@ body {
 }
 
 .bookmark-snippet {
-  font-family: "Shurjo", "Segoe UI", sans-serif;
+  font-family: "Shurjo Studio", "Shurjo Studio Fallback", sans-serif;
   font-size: 0.74rem;
   color: var(--ink-muted);
   overflow: hidden;

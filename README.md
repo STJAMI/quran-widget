@@ -12,7 +12,7 @@ A lightweight, completely offline Windows desktop widget that displays daily Qur
 
 ## Features
 
-- **100% Offline Complete Quran** — Bundles all **6,236 ayahs across 114 surahs** with custom Indo-Pak Arabic (`AlQuran`) and Bangla (`Shurjo`) typography.
+- **100% Offline Complete Quran** — Bundles all **6,236 ayahs across 114 surahs** with custom Indo-Pak Arabic (`AlQuran`) and dual-script **Shurjo Studio v1.2.0** (Bangla + Latin) typography.
 - **True Daily Ayah Rotation** — Deterministic daily cycle covering every single verse of the Quran across 17+ years without repeating, plus automatic midnight refresh.
 - **Dual Manuscript Themes** — Switch instantly between **Light (Alabaster & Mosque Emerald)** and **Dark (Night Sanctuary & Burnished Gold)**.
 - **Surah & Ayah Explorer** — Search all 114 surahs by name or number and jump directly to any ayah.
@@ -48,7 +48,7 @@ A lightweight, completely offline Windows desktop widget that displays daily Qur
 quran-widget/
 ├── assets/
 │   ├── data/ayats.json              # Full Quran dataset (6,236 ayahs, 114 surahs)
-│   ├── fonts/                       # Bundled AlQuran (Indo-Pak) & Shurjo (Bangla) fonts
+│   ├── fonts/                       # Bundled AlQuran (Indo-Pak) & Shurjo Studio v1.2.0 (Bangla + Latin) fonts
 │   └── icons/                       # Multi-resolution .ico, .png, and tray icon
 ├── scripts/
 │   └── generate-icons.js            # Procedural vector-to-PNG/ICO icon generator
@@ -99,7 +99,7 @@ npm test
 npm run build
 ```
 
-The installer will be generated in `dist/Quran-Widget-Setup-2.0.0.exe`.
+The installer will be generated in `dist/Quran-Widget-Setup-2.1.0.exe`.
 
 ---
 
